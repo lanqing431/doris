@@ -645,5 +645,7 @@ ulimit -c unlimited
 log_stderr "run start_be.sh"
 # the server will start in the current terminal session, and the log output and console interaction will be printed to that terminal
 $DORIS_HOME/bin/start_be.sh --console
+be_exit_code=$?
 log_stderr "run post_exit"
 post_exit
+exit "$be_exit_code"
